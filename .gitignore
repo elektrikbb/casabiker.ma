@@ -1,0 +1,4 @@
+#Ignoring heavy non optimized media files
+media/*
+!media/*webm
+!media/*webp

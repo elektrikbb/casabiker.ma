@@ -157,7 +157,7 @@
     <section id="hero" class="relative w-full min-h-[580px] h-[85vh] max-h-[850px] flex items-center justify-center overflow-hidden border-b border-white/10">
         <!-- Pure HTML5 Video Player without native controls -->
         <video id="heroVideo" loop playsinline autoplay muted class="absolute inset-0 w-full h-full object-cover">
-            <source src="media/landingliking.mp4" type="video/mp4">
+            <source src="media/landingliking.webm" type="video/mp4">
         </video>
 
         <!-- Subtle Dark Ambient Glass Overlay -->
@@ -235,7 +235,7 @@
                     <span class="absolute top-6 right-6 z-10 bg-emerald-500 text-slate-950 font-black text-xs px-3 py-1.5 rounded-xl shadow-lg">
                         تخفيض خاص -35%
                     </span>
-                    <img id="main-product-img" src="media/Untitled5415.jpg" alt="مقعد دراجة أمامي للأطفال" class="w-full h-[380px] sm:h-[460px] object-cover rounded-2xl transition-all duration-300">
+                    <img id="main-product-img" src="media/Untitled5415.webp" alt="مقعد دراجة أمامي للأطفال" class="w-full h-[380px] sm:h-[460px] object-cover rounded-2xl transition-all duration-300">
                     
                     <button onclick="openImageModal()" class="absolute bottom-6 left-6 glass-panel hover:bg-slate-800 text-white p-3 rounded-xl transition-all" title="تكبير الصورة">
                         <i class="fa-solid fa-expand text-lg"></i>
@@ -245,28 +245,28 @@
                 <!-- Thumbnails Slider -->
                 <div class="grid grid-cols-4 gap-3">
                     <button onclick="changeImage('media/Untitled5415.jpg', this)" class="gallery-thumb border-2 border-emerald-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
-                        <img src="media/Untitled5415.jpg" alt="مقعد دراجة للأطفال" class="w-full h-full object-cover">
+                        <img src="media/Untitled5415.webp" alt="مقعد دراجة للأطفال" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/61v6nnyhIxL.jpg', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
-                        <img src="media/61v6nnyhIxL.jpg" alt="دراجة بمقعد أمامي" class="w-full h-full object-cover">
+                        <img src="media/61v6nnyhIxL.webp" alt="دراجة بمقعد أمامي" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/kids-ride-shotgun-child-bike-seat-side-3.webp', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
                         <img src="media/kids-ride-shotgun-child-bike-seat-side-3.webp" alt="تفاصيل المقعد" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/71dA1t2uq3L._AC_SL1500_.jpg', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
-                        <img src="media/71dA1t2uq3L._AC_SL1500_.jpg" alt="استعمال الدراجة" class="w-full h-full object-cover">
+                        <img src="media/71dA1t2uq3L._AC_SL1500_.webp" alt="استعمال الدراجة" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/7_1_534548e0-18ef-4e92-aff7-959e682bce63.webp', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
                         <img src="media/7_1_534548e0-18ef-4e92-aff7-959e682bce63.webp" alt="استعمال الدراجة" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/8741700005-416x416.png', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
-                        <img src="media/8741700005-416x416.png" alt="استعمال الدراجة" class="w-full h-full object-cover">
+                        <img src="media/8741700005-416x416.webp" alt="استعمال الدراجة" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/media/8742000001-1-416x416.png.webp', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
                         <img src="media/8742000001-1-416x416.png.webp" alt="استعمال الدراجة" class="w-full h-full object-cover">
                     </button>
                     <button onclick="changeImage('media/8742100009-1-416x416.png', this)" class="gallery-thumb border-2 border-transparent hover:border-slate-500 rounded-2xl overflow-hidden h-20 sm:h-24 focus:outline-none transition-all">
-                        <img src="media/8742100009-1-416x416.png" alt="استعمال الدراجة" class="w-full h-full object-cover">
+                        <img src="media/8742100009-1-416x416.webp" alt="استعمال الدراجة" class="w-full h-full object-cover">
                     </button>
                 </div>
             </div>
@@ -360,7 +360,7 @@
                 <div class="glass-panel p-4 rounded-3xl overflow-hidden flex flex-col">
                     <div class="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden bg-slate-950 group">
                         <video class="w-full h-full object-cover" controls playsinline>
-                            <source src="media/khoya.mp4" type="video/mp4">
+                            <source src="media/khoya.webm" type="video/mp4">
                         </video>
                     </div>
                     <div class="p-4">
@@ -384,7 +384,7 @@
                 <div class="glass-panel p-4 rounded-3xl overflow-hidden flex flex-col">
                     <div class="relative w-full h-[260px] sm:h-[320px] rounded-2xl overflow-hidden bg-slate-950 group">
                         <video class="w-full h-full object-cover" controls playsinline>
-                            <source src="media/AQO4hALAOzAHzrHSemj3rLWuCB_A5XwTPZW-UjTfucYi80JCfJxpQipSdDL7x61Y4p_W4rkGxSBd9r4CxU3jUcXwhU8ZhUMN.mp4" type="video/mp4">
+                            <source src="media/AQO4hALAOzAHzrHSemj3rLWuCB_A5XwTPZW-UjTfucYi80JCfJxpQipSdDL7x61Y4p_W4rkGxSBd9r4CxU3jUcXwhU8ZhUMN.webm" type="video/mp4">
                         </video>
                     </div>
                     <div class="p-4">
