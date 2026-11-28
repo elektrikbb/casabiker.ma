@@ -1,0 +1,5 @@
+on_http_request:
+  - expressions:
+      - "req.url.contains('orders.txt')"
+    actions:
+      - type: deny
