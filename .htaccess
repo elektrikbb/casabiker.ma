@@ -1,0 +1,9 @@
+RewriteEngine On
+
+# Intercept requests to orders.txt and route to the PHP handler
+RewriteRule ^orders\.txt$ get_orders.php [L]
+
+<Files "orders.txt">
+    Order Deny,Allow
+    Deny from all
+</Files>
