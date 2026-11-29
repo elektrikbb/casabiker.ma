@@ -1,22 +1,17 @@
 <?php
-define('API_SECRET_KEY', 'sahbichawalahada');
+define('API_SECRET_HASH', 'e9a77d419fe244ecf45eed1abeea8e45f4721de2f55017e9b1bb75d71135d969');
 
-$clientKey = '';
-if (isset($_SERVER['HTTP_X_API_KEY'])) {
-    $clientKey = $_SERVER['HTTP_X_API_KEY'];
-} elseif (function_exists('getallheaders')) {
-    $headers = getallheaders();
-    $clientKey = $headers['X-API-Key'] ?? ($headers['x-api-key'] ?? '');
-}
+$clientKey = $_SERVER['HTTP_X_API_KEY'] ?? '';
 
-if ($clientKey !== API_SECRET_KEY) {
-    header("HTTP/1.1 404 Not Found");
+header('Content-Type: application/json; charset=utf-8');
+
+if (!hash_equals(API_SECRET_HASH, hash('sha256', $clientKey))) {
+    http_response_code(404);
     echo json_encode(['orders' => []]);
     exit;
 }
 
-header('Content-Type: application/json; charset=utf-8');
-$file = 'orders.txt';
+$file = __DIR__ . '/orders.txt';
 $orders = [];
 
 if (file_exists($file)) {

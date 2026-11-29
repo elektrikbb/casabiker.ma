@@ -6,7 +6,6 @@ $uri = '/' . ltrim($uri, '/');
 $root = realpath(__DIR__);
 $file = realpath($root . $uri);
 
-// Let PHP handle missing files and paths outside the project.
 if ($file === false || !str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
     if ($uri === '/') {
         $file = $root . DIRECTORY_SEPARATOR . 'index.php';
@@ -15,7 +14,6 @@ if ($file === false || !str_starts_with($file, $root . DIRECTORY_SEPARATOR)) {
     }
 }
 
-// Resolve directory requests.
 if (is_dir($file)) {
     $file = rtrim($file, DIRECTORY_SEPARATOR) . DIRECTORY_SEPARATOR . 'index.php';
 }
@@ -26,7 +24,6 @@ if (!is_file($file)) {
 
 $ext = strtolower(pathinfo($file, PATHINFO_EXTENSION));
 
-// Cache only these non-video static asset types.
 $mimeTypes = [
     'jpg'   => 'image/jpeg',
     'jpeg'  => 'image/jpeg',
@@ -43,7 +40,6 @@ $mimeTypes = [
 ];
 
 if (!isset($mimeTypes[$ext])) {
-    // Videos, PHP files, and all other types use normal server handling.
     return false;
 }
 
@@ -58,7 +54,6 @@ header('ETag: ' . $etag);
 header('Last-Modified: ' . gmdate('D, d M Y H:i:s', $mtime) . ' GMT');
 header('X-Content-Type-Options: nosniff');
 
-// Browser cache validation.
 $ifNoneMatch = $_SERVER['HTTP_IF_NONE_MATCH'] ?? '';
 $ifModifiedSince = $_SERVER['HTTP_IF_MODIFIED_SINCE'] ?? '';
 

@@ -1,19 +1,11 @@
 <?php
 header('Content-Type: application/json; charset=utf-8');
-define('API_SECRET_KEY', 'sahbichawalahada');
+define('API_SECRET_HASH', 'e9a77d419fe244ecf45eed1abeea8e45f4721de2f55017e9b1bb75d71135d969');
 
-// Robustly retrieve the X-API-Key header across all server environments
-$clientKey = '';
-if (isset($_SERVER['HTTP_X_API_KEY'])) {
-    $clientKey = $_SERVER['HTTP_X_API_KEY'];
-} elseif (function_exists('getallheaders')) {
-    $headers = getallheaders();
-    $clientKey = $headers['X-API-Key'] ?? ($headers['x-api-key'] ?? ($headers['X-Api-Key'] ?? ''));
-}
+$clientKey = $_SERVER['HTTP_X_API_KEY'] ?? '';
 
-// Verify Auth Header
-if ($clientKey !== API_SECRET_KEY) {
-    header("HTTP/1.1 404 Not Found");
+if (!hash_equals(API_SECRET_HASH, hash('sha256', $clientKey))) {
+    http_response_code(404);
     echo json_encode(['success' => false, 'message' => 'Unauthorized']);
     exit;
 }
@@ -39,15 +31,14 @@ $deleted = false;
 foreach ($lines as $line) {
     $parts = explode('|', $line, 2);
     $lineHash = $parts[0] ?? '';
-    
+
     if ($lineHash === $targetHash) {
-        $deleted = true; // Skip this line to delete it
+        $deleted = true;
     } else {
         $newLines[] = $line;
     }
 }
 
-// Rewrite file with remaining lines
 file_put_contents($file, implode(PHP_EOL, $newLines) . (count($newLines) > 0 ? PHP_EOL : ''), LOCK_EX);
 
 if ($deleted) {

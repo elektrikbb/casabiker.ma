@@ -13,7 +13,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 
-    // Construct the raw data string for the order line
     $orderDataString = json_encode([
         'timestamp' => $timestamp,
         'fullName' => $fullName,
@@ -22,13 +21,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         'pack' => $pack
     ], JSON_UNESCAPED_UNICODE);
 
-    // Generate SHA-256 hash of the order data string
     $lineHash = hash('sha256', $orderDataString);
 
-    // Format line: HASH | JSON_DATA
     $lineRecord = $lineHash . "|" . $orderDataString . PHP_EOL;
 
-    // Append to orders.txt database safely with file locking
     $file = 'orders.txt';
     if (file_put_contents($file, $lineRecord, FILE_APPEND | LOCK_EX) !== false) {
         echo json_encode(['success' => true, 'message' => 'تم تسجيل الطلب بنجاح']);

@@ -2,14 +2,11 @@ import hashlib
 import time
 import requests
 
-# ==================== CONFIGURATION ====================
-# Replace these placeholder values with your actual info:
-NGROK_BASE_URL = "http://localhost:8989"
-API_KEY = "sahbichawalahada"
+NGROK_BASE_URL = "http://localhost"
+API_KEY = ""
 
-TELEGRAM_BOT_TOKEN = "8853741334:AAFnn6deVbllCnygvXXhAvS_sqIbDg6KsRE"
-TELEGRAM_CHAT_ID = "8156581844"
-# =======================================================
+TELEGRAM_BOT_TOKEN = ""
+TELEGRAM_CHAT_ID = ""
 
 GET_ORDERS_URL = f"{NGROK_BASE_URL}/get_orders.php"
 DELETE_ORDER_URL = f"{NGROK_BASE_URL}/delete_order.php"
@@ -83,7 +80,6 @@ def poll_orders():
             pack = order.get("pack")
             timestamp = order.get("timestamp")
 
-            # Format the notification text for Telegram
             telegram_text = (
                 "🚨 *طلب جديد مقعد دراجة أطفال 🇲🇦*\n\n"
                 f"👤 *الاسم الكامل:* {full_name}\n"
@@ -93,7 +89,6 @@ def poll_orders():
                 f"🕒 *الوقت:* {timestamp}"
             )
 
-            # Send to Telegram and delete from backend if successful
             if send_telegram_message(telegram_text):
               delete_processed_order(order_hash)
         else:
