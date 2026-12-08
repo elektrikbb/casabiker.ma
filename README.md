@@ -15,3 +15,4 @@ I made this website as a favor for my friend who is also our local bicycle mecha
 3. The difference between a full-fledged http server such as APACHE and nginx vs using PHP -S built in development server.
 4. Configuring ngrok's yaml dotfile.
 5. Creating a custom PHP cache router when working with PHP -S to save bandwidth.
+6. setfacl and basics of sysadmin
